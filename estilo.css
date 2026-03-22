@@ -1,0 +1,566 @@
+/* ========================================================
+   Meu Portfólio - Lucas da Paz Ramos
+   Esse é o arquivo CSS principal onde eu defino toda a
+   aparência do meu site, tanto no tema claro quanto no escuro
+   ======================================================== */
+
+/* Aqui eu importo as fontes que escolhi do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+/* Aqui eu defino as variáveis de cores do tema claro (padrão do site) */
+:root {
+  --cor-fundo: #FAFAF8;
+  --cor-fundo-alt: #FFFFFF;
+  --cor-texto: #2C2C2C;
+  --cor-texto-secundario: #6B6B6B;
+  --cor-primaria: #1A5276;
+  --cor-primaria-hover: #0E3A54;
+  --cor-destaque: #D4A853;
+  --cor-borda: #E8E4DF;
+  --cor-card: #FFFFFF;
+  --cor-sombra: rgba(0, 0, 0, 0.06);
+  --cor-input-fundo: #FFFFFF;
+  --cor-nav-fundo: rgba(250, 250, 248, 0.95);
+  --cor-footer-fundo: #1A5276;
+  --cor-footer-texto: #FAFAF8;
+  --transicao: 0.3s ease;
+}
+
+/* Fiz um reset básico pra tirar margens e paddings padrão do navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Coloquei scroll suave pra quando clicar em links a página rolar bonito */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Configurações gerais do corpo da página */
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+/* Usei a fonte Playfair Display nos títulos pra dar um ar mais elegante */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--cor-texto);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.8rem;
+}
+
+/* Criei essa linha dourada embaixo dos títulos h2 pra dar um destaque visual */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background-color: var(--cor-destaque);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* Estilo padrão dos links do meu site */
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--cor-primaria-hover);
+}
+
+/* Fixei a navegação no topo pra ela sempre ficar visível quando rolar a página */
+.navegacao {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-nav-fundo);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cor-borda);
+  z-index: 1000;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+/* Container do nav pra centralizar e organizar o conteúdo */
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+/* Meu nome que aparece como logo no canto esquerdo do menu */
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  letter-spacing: 0.5px;
+}
+
+/* Organizei os links do menu lado a lado usando flexbox */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Estilo de cada link do menu */
+.nav-links a {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  border-radius: 6px;
+  transition: background-color var(--transicao), color var(--transicao);
+  letter-spacing: 0.3px;
+}
+
+/* Quando passa o mouse ou quando é a página ativa, o link fica destacado */
+.nav-links a:hover,
+.nav-links a.ativo {
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+}
+
+/* Botão hambúrguer - só aparece no celular */
+.menu-hamburguer {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+}
+
+/* Cada tracinho do botão hambúrguer */
+.menu-hamburguer span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+/* Quando o menu está aberto, os tracinhos viram um X */
+.menu-hamburguer.aberto span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-hamburguer.aberto span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-hamburguer.aberto span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Área principal onde vai o conteúdo de cada página */
+.conteudo-principal {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 2rem 3rem;
+  min-height: calc(100vh - 200px);
+}
+
+/* Seção de apresentação na página Sobre Mim */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+.hero-texto {
+  flex: 1;
+}
+
+/* Texto pequeno "Olá, eu sou" que aparece acima do meu nome */
+.hero-subtitulo {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--cor-destaque);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-descricao {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  max-width: 600px;
+}
+
+/* Estilo dos cards que uso nas páginas de formação e portfólio */
+.card {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 12px var(--cor-sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background-color var(--transicao), border-color var(--transicao);
+}
+
+/* Quando passa o mouse no card, ele sobe um pouquinho */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--cor-sombra);
+}
+
+/* Ícone emoji que coloquei no topo de cada card */
+.card-icone {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Etiqueta colorida que indica o status (Ex: "Concluído", "Em andamento") */
+.card-tag {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.8rem;
+}
+
+/* Período/data que aparece nos cards de formação */
+.card-periodo {
+  font-size: 0.85rem;
+  color: var(--cor-destaque);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* Usei CSS Grid pra organizar os cards em colunas que se adaptam à tela */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Lista de hobbies na página Sobre Mim */
+.hobbies-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Cada hobby aparece como uma pílula arredondada */
+.hobby-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+/* Aqui começa o estilo do meu formulário de contato */
+.form-contato {
+  max-width: 600px;
+}
+
+.form-grupo {
+  margin-bottom: 1.5rem;
+}
+
+/* Estilo dos rótulos dos campos */
+.form-grupo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+}
+
+/* Estilo dos campos de input e textarea do formulário */
+.form-grupo input,
+.form-grupo textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  color: var(--cor-texto);
+  background-color: var(--cor-input-fundo);
+  transition: border-color var(--transicao), background-color var(--transicao);
+  outline: none;
+}
+
+/* Quando clico no campo, a borda muda de cor pra mostrar que está selecionado */
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+  border-color: var(--cor-primaria);
+}
+
+.form-grupo textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* Mensagem de erro que aparece embaixo do campo quando a validação falha */
+.form-erro {
+  color: #C0392B;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  display: none;
+}
+
+/* Só mostro o erro quando meu JavaScript adiciona essa classe */
+.form-erro.visivel {
+  display: block;
+}
+
+/* Quando o campo tem erro, a borda fica vermelha pra chamar atenção */
+.form-grupo input.invalido,
+.form-grupo textarea.invalido {
+  border-color: #C0392B;
+}
+
+/* Botão de enviar o formulário */
+.btn-enviar {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.9rem 2.5rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background-color var(--transicao), transform 0.2s ease;
+}
+
+.btn-enviar:hover {
+  background-color: var(--cor-primaria-hover);
+  transform: translateY(-1px);
+}
+
+/* Fundo escuro que aparece atrás do modal de confirmação */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quando meu JavaScript ativa o modal, ele fica visível */
+.modal-overlay.visivel {
+  display: flex;
+}
+
+/* Caixa branca do modal onde aparece a mensagem de sucesso */
+.modal-conteudo {
+  background-color: var(--cor-card);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: modalEntrada 0.3s ease;
+}
+
+/* Animação que fiz pro modal aparecer crescendo de baixo pra cima */
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-icone {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.modal-conteudo h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-conteudo p {
+  color: var(--cor-texto-secundario);
+}
+
+/* Botão pra fechar o modal */
+.btn-modal-fechar {
+  margin-top: 1.5rem;
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.7rem 2rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color var(--transicao);
+}
+
+.btn-modal-fechar:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* Rodapé do meu site */
+.rodape {
+  background-color: var(--cor-footer-fundo);
+  color: var(--cor-footer-texto);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  transition: background-color var(--transicao);
+}
+
+.rodape p {
+  color: var(--cor-footer-texto);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Aqui eu configuro a responsividade pra telas de celular e tablet */
+@media (max-width: 768px) {
+  /* No celular eu mostro o botão hambúrguer */
+  .menu-hamburguer {
+    display: flex;
+  }
+
+  /* O menu de links fica escondido e vira um dropdown vertical */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-nav-fundo);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    padding: 1rem;
+    border-bottom: 1px solid var(--cor-borda);
+    gap: 0.3rem;
+  }
+
+  /* Quando clica no hambúrguer, o menu aparece */
+  .nav-links.aberto {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 0.8rem 1rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* No celular a seção hero fica empilhada verticalmente */
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  /* No celular os cards ficam em coluna única */
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .conteudo-principal {
+    padding: 90px 1.2rem 2rem;
+  }
+
+  /* Centralizo a linha decorativa do h2 no celular */
+  h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Animação de entrada suave que uso nos elementos das páginas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animar-entrada {
+  animation: fadeIn 0.6s ease forwards;
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formação acadêmica de Lucas da Paz Ramos">
+  <title>Lucas Ramos | Formação</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Meu menu de navegação - mesmo em todas as páginas -->
+  <nav class="navegacao">
+    <div class="nav-container">
+      <a href="sobre.html" class="nav-logo">Lucas Ramos</a>
+      <button class="menu-hamburguer" id="menu-hamburguer" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <!-- Coloquei a classe "ativo" nesse link pra indicar que estou nessa página -->
+        <li><a href="formacao.html" class="ativo">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal - aqui eu listo minhas formações -->
+  <main class="conteudo-principal">
+
+    <h2 class="animar-entrada">Formação Acadêmica</h2>
+
+    <!-- Organizei meus cursos em cards dentro de um grid responsivo -->
+    <div class="grid-cards">
+
+      <!-- Minha graduação atual em ADS -->
+      <div class="card animar-entrada">
+        <div class="card-icone">🎓</div>
+        <span class="card-tag">Em andamento</span>
+        <h3>Análise e Desenvolvimento de Sistemas</h3>
+        <p class="card-periodo">2025 – Presente</p>
+        <p>
+          Tecnólogo em ADS pelo Centro Universitário Internacional UNINTER. 
+          Estudando fundamentos de programação, banco de dados, engenharia 
+          de software e desenvolvimento web.
+        </p>
+      </div>
+
+      <!-- Meu curso técnico em mecânica -->
+      <div class="card animar-entrada">
+        <div class="card-icone">⚙️</div>
+        <span class="card-tag">Concluído</span>
+        <h3>Técnico em Mecânica</h3>
+        <p class="card-periodo">Concluído</p>
+        <p>
+          Formação técnica em mecânica industrial, com ênfase em processos 
+          de fabricação, manutenção de máquinas e equipamentos, leitura e 
+          interpretação de desenho técnico e metrologia.
+        </p>
+      </div>
+
+      <!-- Meu curso técnico em celulose e papel -->
+      <div class="card animar-entrada">
+        <div class="card-icone">🏭</div>
+        <span class="card-tag">Concluído</span>
+        <h3>Técnico em Celulose e Papel</h3>
+        <p class="card-periodo">Concluído</p>
+        <p>
+          Formação técnica voltada para processos industriais de produção 
+          de celulose e papel, incluindo operação de equipamentos, controle 
+          de qualidade e processos químicos industriais.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Seção dos idiomas que eu falo -->
+    <h2 class="animar-entrada" style="margin-top: 3rem;">Idiomas</h2>
+
+    <div class="grid-cards">
+
+      <!-- Português nativo -->
+      <div class="card animar-entrada">
+        <div class="card-icone">🇧🇷</div>
+        <h3>Português</h3>
+        <p>Nativo</p>
+      </div>
+
+      <!-- Meu nível de inglês -->
+      <div class="card animar-entrada">
+        <div class="card-icone">🇺🇸</div>
+        <h3>Inglês</h3>
+        <p>Intermediário (B1) — Leitura técnica e comunicação básica.</p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé do meu site -->
+  <footer class="rodape">
+    <p>&copy; 2026 Lucas da Paz Ramos. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

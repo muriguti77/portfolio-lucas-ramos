@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas do meu documento HTML -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Lucas da Paz Ramos - Técnico em Manutenção Mecânica Industrial">
+  <title>Lucas Ramos | Sobre Mim</title>
+  <!-- Aqui eu importo meu arquivo de estilos -->
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Meu menu de navegação fixo no topo - ele aparece em todas as páginas -->
+  <nav class="navegacao">
+    <div class="nav-container">
+      <!-- Meu nome funciona como logo e link pra página inicial -->
+      <a href="sobre.html" class="nav-logo">Lucas Ramos</a>
+
+      <!-- Botão hambúrguer que eu mostro só no celular -->
+      <button class="menu-hamburguer" id="menu-hamburguer" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Links pra navegar entre as páginas do meu portfólio -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="sobre.html" class="ativo">Sobre mim</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal da página Sobre Mim -->
+  <main class="conteudo-principal">
+
+    <!-- Minha seção de apresentação -->
+    <section class="hero animar-entrada">
+      <div class="hero-texto">
+        <p class="hero-subtitulo">Olá, eu sou</p>
+        <h1>Lucas da Paz Ramos</h1>
+        <p class="hero-descricao">
+          Profissional de manutenção mecânica industrial com experiência em equipamentos 
+          de trefilação de cobre, torres de resfriamento e bombas centrífugas. Atualmente 
+          cursando Análise e Desenvolvimento de Sistemas na UNINTER, em transição de 
+          carreira para a área de Tecnologia da Informação, com foco em DevOps e 
+          infraestrutura cloud.
+        </p>
+        <p class="hero-descricao">
+          Moro em Três Lagoas - MS e acredito que a combinação entre a disciplina 
+          aprendida no chão de fábrica e o pensamento lógico da programação pode abrir 
+          portas para novas oportunidades no mercado de tecnologia.
+        </p>
+      </div>
+    </section>
+
+    <!-- Seção onde listo meus interesses e hobbies -->
+    <section class="animar-entrada">
+      <h2>Interesses e Hobbies</h2>
+      <div class="hobbies-lista">
+        <span class="hobby-item">🔧 Manutenção Mecânica</span>
+        <span class="hobby-item">💻 Tecnologia e DevOps</span>
+        <span class="hobby-item">🐱 Meu gato Tião</span>
+        <span class="hobby-item">📚 Aprendizado contínuo</span>
+        <span class="hobby-item">✝️ Fé cristã</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé do meu site -->
+  <footer class="rodape">
+    <p>&copy; 2026 Lucas da Paz Ramos. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Importo meu arquivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

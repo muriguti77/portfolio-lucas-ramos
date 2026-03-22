@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato com Lucas da Paz Ramos">
+  <title>Lucas Ramos | Contato</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- Meu menu de navegação - mesmo em todas as páginas -->
+  <nav class="navegacao">
+    <div class="nav-container">
+      <a href="sobre.html" class="nav-logo">Lucas Ramos</a>
+      <button class="menu-hamburguer" id="menu-hamburguer" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <!-- Essa é a página ativa agora -->
+        <li><a href="contato.html" class="ativo">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal - meu formulário de contato -->
+  <main class="conteudo-principal">
+
+    <h2 class="animar-entrada">Entre em Contato</h2>
+    <p class="animar-entrada" style="max-width: 600px; margin-bottom: 2rem;">
+      Tem alguma dúvida, proposta ou quer trocar uma ideia? Preencha o 
+      formulário abaixo e entrarei em contato o mais breve possível.
+    </p>
+
+    <!-- Meu formulário de contato - a validação é feita pelo meu JavaScript -->
+    <div class="form-contato animar-entrada">
+
+      <!-- Usei novalidate pra desativar a validação padrão do HTML
+           e usar minha própria validação no JavaScript -->
+      <form id="form-contato" novalidate>
+
+        <!-- Campo onde o visitante digita o nome -->
+        <div class="form-grupo">
+          <label for="campo-nome">Nome completo</label>
+          <input 
+            type="text" 
+            id="campo-nome" 
+            name="nome" 
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+          >
+          <!-- Essa mensagem de erro fica escondida e aparece via JavaScript -->
+          <p class="form-erro" id="erro-nome"></p>
+        </div>
+
+        <!-- Campo onde o visitante digita o e-mail -->
+        <div class="form-grupo">
+          <label for="campo-email">E-mail</label>
+          <input 
+            type="email" 
+            id="campo-email" 
+            name="email" 
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+          >
+          <p class="form-erro" id="erro-email"></p>
+        </div>
+
+        <!-- Campo onde o visitante escreve a mensagem -->
+        <div class="form-grupo">
+          <label for="campo-mensagem">Mensagem</label>
+          <textarea 
+            id="campo-mensagem" 
+            name="mensagem" 
+            placeholder="Escreva sua mensagem aqui..."
+          ></textarea>
+          <p class="form-erro" id="erro-mensagem"></p>
+        </div>
+
+        <!-- Botão que dispara a validação e simula o envio -->
+        <button type="submit" class="btn-enviar">Enviar mensagem</button>
+
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Meu modal que aparece quando o formulário é enviado com sucesso -->
+  <div class="modal-overlay" id="modal-sucesso">
+    <div class="modal-conteudo">
+      <div class="modal-icone">✅</div>
+      <h3>Mensagem enviada!</h3>
+      <p>Obrigado pelo contato. Responderei o mais breve possível.</p>
+      <button class="btn-modal-fechar" id="btn-fechar-modal">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Rodapé do meu site -->
+  <footer class="rodape">
+    <p>&copy; 2026 Lucas da Paz Ramos. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
